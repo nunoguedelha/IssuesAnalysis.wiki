@@ -12,7 +12,7 @@ Below, the last gazebo server log messages you should see in the terminal :
 > Closing Server Inertial...
 
 => Gazebo time in the Client is then freezed  
-=> you can still run (in another terminal) the clock plugin roc interface (> yard roc /clock/rpc) :  
+=> you can still run (in another terminal) the clock plugin rpc interface (`> yarp roc /clock/rpc`) :  
 * pauseSimulation, continueSimulation, stepSimulation, resetSimulation have no effect on the simulator
 * getSimulationTime, getStepSize still return respective gazebo parameters (returns always the same freezed gazebo time)  
 
@@ -21,11 +21,11 @@ Below, the last gazebo server log messages you should see in the terminal :
 * build (for Xcode) yarp, icub-main, codyco-superbuild, gazebo-yarp-plugins to the latest master versions
 * update environment variables for Xcode build paths
 * launch Xcode from terminal for inheriting the set environment variables
-* open YARP (YARP.xcodeproj) and GazeboYarpPlugins (GazeboYarpPlugins.xcodeproj) projects in Xcode (1 different window each)
+* open YARP (_YARP.xcodeproj_) and GazeboYarpPlugins (_GazeboYarpPlugins.xcodeproj_) projects in Xcode (1 different window each)
 * proceed with steps 1 to 3 of previous section (run yarpserver and gazebo)
-* in Xcode, attach to the new running processes (go to menu “Debug” —> “Attach to process” and select the process by name or PID) :
-*         YARP => process “yarpserver”
-*         GazeboYarpPlugins => process “gzserver”
+* in Xcode, attach to the new running processes (go to menu **“Debug” —> “Attach to process”** and select the process by name or PID) :  
+         - YARP => process “yarpserver”  
+         - GazeboYarpPlugins => process “gzserver”  
 * proceed with steps 4 to 5 of previous section
 * pause the process “gzserver” in the debugger
 
@@ -34,9 +34,9 @@ Below, the last gazebo server log messages you should see in the terminal :
 
 ## Closure of SeverInertial blocked…
 
-Pause the execution of “gzserver” through GazeboYarpPlugins project interface. We can than see in the Debug navigator of Xcode the backtrace of all the running threads.
+Pause the execution of **“gzserver”** through GazeboYarpPlugins project interface. We can than see in the Debug navigator of Xcode the backtrace of all the running threads.
 
-gzsrver threads…
+gzserver threads…
 
 thread 1 is in an infinite loop, closing the IMU. Below, the function call tree :
 	=> GazeboYarpIMU::~GazeboYarpIMU()
