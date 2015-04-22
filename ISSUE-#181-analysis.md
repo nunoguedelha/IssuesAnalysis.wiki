@@ -1,8 +1,8 @@
 # How to reproduce the issue :
 
 1. set the environment variable YARP_CLOCK to “/clock”
-1. lunch     > yarpserver in one terminal
-1. launch   > gazebo --verbose -s libgazebo_yarp_clock.so
+1. launch in one terminal:  > yarpserver
+1. launch in another terminal  > gazebo --verbose -s libgazebo_yarp_clock.so
 1. in gazebo, insert the “icub” model
 1. delete the model
 
@@ -20,10 +20,9 @@ Below, the last gazebo server log messages you should see in the terminal :
 
 * build (for Xcode) yarp, icub-main, codyco-superbuild, gazebo-yarp-plugins to the latest master versions
 * update environment variables for Xcode build paths
-* launch Xcode from terminal for inheriting the set environment variables
-* open YARP (_YARP.xcodeproj_) and GazeboYarpPlugins (_GazeboYarpPlugins.xcodeproj_) projects in Xcode (1 different window each)
-* proceed with steps 1 to 3 of previous section (run yarpserver and gazebo)
-* in Xcode, attach to the new running processes (go to menu **“Debug” —> “Attach to process”** and select the process by name or PID) :  
+* open GazeboYarpPlugins project (_GazeboYarpPlugins.xcodeproj_) in Xcode
+* proceed with steps 1 to 3 of previous section (if gazebo is not run from terminal, the environment variables won't be set in Xcode debug environment)
+* in Xcode, attach to the new running process (go to menu **“Debug” —> “Attach to process”** and select the process by name or PID) :  
     - YARP => process “yarpserver”  
     - GazeboYarpPlugins => process “gzserver”  
 * proceed with steps 4 to 5 of previous section
