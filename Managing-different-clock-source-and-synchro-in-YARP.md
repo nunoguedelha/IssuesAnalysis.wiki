@@ -1,0 +1,1 @@
+This would be a new requirement for handling properly the insertion, removal and handling of several models by gazebo, while the simulation timing is being paused or resumed.
